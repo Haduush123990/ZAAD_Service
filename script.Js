@@ -1,6 +1,7 @@
 
 let number = "";
 let currentScreen = "closed";
+let activeMenu = "";
 let transferData = {};
 
 const DEMO_PIN = "4444";
@@ -17,17 +18,44 @@ const services = {
   "9": "TAAJ"
 };
 
+const subMenus = {
+  "7": {
+    title: "Maareynta",
+    items: [
+      "Beddel lambarka Sirta ah",
+      "Beddel SIM/mobile",
+      "Beddel luuqadda",
+      "Wargelin mobile Lumay",
+      "Activate WAAFI"
+    ]
+  },
+
+  "8": {
+    title: "Darasalaam Bank",
+    items: [
+      "Eeg hadhaagaaga",
+      "Lacag dhigasho",
+      "Lacag qaadasho",
+      "E-Deposit",
+      "ACC-TO-ACC",
+      "Beddel PIN-ka Bangiga",
+      "Furo KAAFI Mobile Banking"
+    ]
+  }
+};
+
+// ZAAD DEMO WINDOW
 const overlay = document.createElement("div");
-overlay.id = "zaad-overlay";
 overlay.style.cssText = `
   display:none;
   position:fixed;
   inset:0;
-  z-index:99999;
-  background:rgba(0,0,0,.18);
+  z-index:999999;
+  background:rgba(0,0,0,.15);
   align-items:center;
   justify-content:center;
   padding:15px;
+  box-sizing:border-box;
 `;
 
 const panel = document.createElement("div");
@@ -36,16 +64,20 @@ panel.style.cssText = `
   color:white;
   width:100%;
   max-width:480px;
+  max-height:85vh;
+  overflow-y:auto;
   border-radius:25px;
   padding:30px 25px;
   box-sizing:border-box;
-  box-shadow:0 15px 35px rgba(0,0,0,.35);
+  box-shadow:0 15px 35px rgba(0,0,0,.4);
   font-family:Arial,sans-serif;
 `;
 
 overlay.appendChild(panel);
 document.body.appendChild(overlay);
 
+
+// PHONE KEYPAD
 function add(value) {
   number += value;
   document.getElementById("number").textContent = number;
@@ -56,13 +88,17 @@ function removeLast() {
   document.getElementById("number").textContent = number;
 }
 
-function render(message, placeholder="Enter here", action="SEND") {
+
+// DISPLAY SCREEN
+function render(message, placeholder="Enter here", type="text", buttons=[]) {
   overlay.style.display = "flex";
 
   panel.innerHTML = `
-    <h2 style="color:#79d6a5;margin:0 0 25px">ZAAD</h2>
+    <h2 style="color:#79d6a5;margin:0 0 25px">
+      ZAAD
+    </h2>
 
-    <p style="font-size:19px;margin-bottom:35px">
+    <p style="font-size:19px;margin-bottom:30px">
       &lt;-ZAAD SERVICES-&gt;
     </p>
 
@@ -73,8 +109,27 @@ function render(message, placeholder="Enter here", action="SEND") {
       margin-bottom:25px;
     ">${message}</div>
 
+    ${buttons.length ? `
+      <div style="display:grid;gap:9px;margin-bottom:22px">
+        ${buttons.map(b => `
+          <button class="zaad-option" data-value="${b.value}"
+            style="
+              background:transparent;
+              color:white;
+              border:0;
+              text-align:left;
+              padding:5px 0;
+              font-size:19px;
+              cursor:pointer;
+            ">
+            ${b.label}
+          </button>
+        `).join("")}
+      </div>
+    ` : ""}
+
     <input id="zaad-input"
-      type="text"
+      type="${type}"
       inputmode="numeric"
       placeholder="${placeholder}"
       autocomplete="off"
@@ -86,22 +141,30 @@ function render(message, placeholder="Enter here", action="SEND") {
         border-radius:12px;
         padding:12px;
         font-size:20px;
+        margin-bottom:24px;
         outline:none;
-        margin-bottom:25px;
       ">
 
-    <div style="display:flex;justify-content:space-between;gap:15px">
+    <div style="display:flex;justify-content:space-between;gap:12px">
       <button id="zaad-cancel"
-        style="background:#444;color:white;border:0;
-        padding:17px 25px;border-radius:9px;font-size:17px">
-        CANCEL
-      </button>
+        style="
+          background:#444;
+          color:white;
+          border:0;
+          padding:16px 25px;
+          border-radius:9px;
+          font-size:17px;
+        ">CANCEL</button>
 
       <button id="zaad-send"
-        style="background:#444;color:white;border:0;
-        padding:17px 30px;border-radius:9px;font-size:17px">
-        ${action}
-      </button>
+        style="
+          background:#444;
+          color:white;
+          border:0;
+          padding:16px 30px;
+          border-radius:9px;
+          font-size:17px;
+        ">SEND</button>
     </div>
 
     <p id="zaad-error" style="color:#ff9999"></p>
@@ -110,11 +173,23 @@ function render(message, placeholder="Enter here", action="SEND") {
   document.getElementById("zaad-send").onclick = submitValue;
   document.getElementById("zaad-cancel").onclick = cancel;
 
+  panel.querySelectorAll(".zaad-option").forEach(button => {
+    button.onclick = () => {
+      processChoice(button.dataset.value);
+    };
+  });
+
+  document.getElementById("zaad-input").onkeydown = e => {
+    if (e.key === "Enter") submitValue();
+  };
+
   setTimeout(() => {
     document.getElementById("zaad-input").focus();
   }, 150);
 }
 
+
+// START ZAAD
 function openZAAD() {
   if (number.replace(/\s/g,"") !== "*888#") {
     alert("Fadlan garaac *888#");
@@ -128,136 +203,78 @@ function openZAAD() {
 
   render(
     "Fadlan geli PIN-kaaga (ENTER YOUR PIN)",
-    "PIN"
+    "PIN",
+    "password"
   );
 
-  document.getElementById("zaad-input").type = "password";
   document.getElementById("zaad-input").maxLength = 4;
 }
 
-function submitValue() {
-  const input = document.getElementById("zaad-input");
-  const value = input.value.trim();
 
-  if (currentScreen === "pin") {
-    if (value === DEMO_PIN) {
-      showMenu();
-    } else {
-      document.getElementById("zaad-error").textContent =
-        "PIN khaldan. Isku day mar kale (Demo PIN: 4444).";
-    }
-    return;
-  }
-
-  if (currentScreen === "menu") {
-    if (value === "00") {
-      cancel();
-      return;
-    }
-
-    if (!services[value]) {
-      document.getElementById("zaad-error").textContent =
-        "Dooro adeeg sax ah.";
-      return;
-    }
-
-    openService(value);
-    return;
-  }
-
-  if (currentScreen === "balance") {
-    showMenu();
-    return;
-  }
-
-  if (currentScreen === "activity") {
-    showMenu();
-    return;
-  }
-
-  if (currentScreen === "transfer-number") {
-    if (value.length < 5) {
-      document.getElementById("zaad-error").textContent =
-        "Geli lambar sax ah.";
-      return;
-    }
-
-    transferData.phone = value;
-    currentScreen = "transfer-amount";
-
-    render(
-      "Geli lacagta aad dirayso:",
-      "Amount"
-    );
-    return;
-  }
-
-  if (currentScreen === "transfer-amount") {
-    if (!value || Number(value) <= 0) {
-      document.getElementById("zaad-error").textContent =
-        "Geli lacag sax ah.";
-      return;
-    }
-
-    transferData.amount = value;
-
-    currentScreen = "transfer-confirm";
-
-    render(
-      "Xogta dirista (DEMO)\n\nLambarka: " +
-      transferData.phone +
-      "\nLacagta: $" + value +
-      "\n\nTani waa tijaabo, lacag dhab ah lama dirayo.",
-      "Geli 1 si aad u xaqiijiso"
-    );
-    return;
-  }
-
-  if (currentScreen === "transfer-confirm") {
-    if (value === "1") {
-      currentScreen = "done";
-      render(
-        "GUUL! (DEMO)\n\nTijaabada lacag dirista waa dhammaatay.\nLacag dhab ah lama dirin.",
-        "Enter here"
-      );
-    } else {
-      document.getElementById("zaad-error").textContent =
-        "Geli 1 si aad u xaqiijiso.";
-    }
-    return;
-  }
-
-  if (currentScreen === "other") {
-    showMenu();
-  }
-}
-
+// MAIN MENU
 function showMenu() {
   currentScreen = "menu";
 
+  const buttons = Object.entries(services).map(([key,name]) => ({
+    value:key,
+    label:key + ". " + name
+  }));
+
+  buttons.push({
+    value:"00",
+    label:"00. Ka bax"
+  });
+
   render(
-    "1. Eeg hadhaaga\n" +
-    "2. Lacag dirid\n" +
-    "3. Lacag la bixid\n" +
-    "4. Ku iibso\n" +
-    "5. Itus dhaq-dhaqaaqaga\n" +
-    "6. E-voucher (Recharge)\n" +
-    "7. Maareynta\n" +
-    "8. Darasalaam Bank\n" +
-    "9. TAAJ\n" +
-    "00. Ka bax",
-    "Enter here"
+    "Dooro adeegga aad rabto:",
+    "Enter here",
+    "text",
+    buttons
   );
 }
 
+
+// SUBMENU
+function showSubmenu(code) {
+  activeMenu = code;
+  currentScreen = "submenu";
+
+  const menu = subMenus[code];
+
+  const buttons = menu.items.map((item,index) => ({
+    value:String(index + 1),
+    label:(index + 1) + ". " + item
+  }));
+
+  buttons.push({
+    value:"00",
+    label:"00. Back"
+  });
+
+  render(
+    menu.title,
+    "Enter here",
+    "text",
+    buttons
+  );
+}
+
+
+// SELECT SERVICE
 function openService(choice) {
+
+  if (choice === "7" || choice === "8") {
+    showSubmenu(choice);
+    return;
+  }
+
   if (choice === "1") {
     currentScreen = "balance";
 
     render(
       "Xisaabtaada (DEMO)\n" +
       "Hadhaageedu waa $500.00\n\n" +
-      "Lacagtani waa tusaale tijaabo ah.",
+      "Tusaale tijaabo ah.",
       "Enter here"
     );
   }
@@ -266,7 +283,7 @@ function openService(choice) {
     currentScreen = "transfer-number";
 
     render(
-      "Lacag dirid\n\n" +
+      "Lacag dirid (DEMO)\n\n" +
       "Fadlan geli lambarka qofka aad lacagta u dirayso:",
       "Phone number"
     );
@@ -276,9 +293,8 @@ function openService(choice) {
     currentScreen = "other";
 
     render(
-      "Lacag la bixid\n\n" +
-      "Fadlan booqo goobta adeegga ee demo-ga.\n" +
-      "Lacag dhab ah lama bixin karo.",
+      "Lacag la bixid (DEMO)\n\n" +
+      "Adeeggan waa tijaabo.",
       "Enter here"
     );
   }
@@ -294,10 +310,10 @@ function openService(choice) {
   }
 
   else if (choice === "5") {
-    currentScreen = "activity";
+    currentScreen = "other";
 
     render(
-      "Dhaqdhaqaaqii ugu dambeeyay (DEMO)\n\n" +
+      "Itus dhaq-dhaqaaqaga (DEMO)\n\n" +
       "1. Lacag dirid - $10.00\n" +
       "2. Ku shubasho - $5.00\n" +
       "3. Iibsi - $15.00",
@@ -309,30 +325,9 @@ function openService(choice) {
     currentScreen = "other";
 
     render(
-      "E-voucher (DEMO)\n\n" +
+      "E-voucher (Recharge) (DEMO)\n\n" +
       "Geli lambarka telefoonka:",
       "Phone number"
-    );
-  }
-
-  else if (choice === "7") {
-    currentScreen = "other";
-
-    render(
-      "MAAREYNTA (DEMO)\n\n" +
-      "1. Beddel PIN (Demo)\n" +
-      "2. Xogta akoonka",
-      "Dooro"
-    );
-  }
-
-  else if (choice === "8") {
-    currentScreen = "other";
-
-    render(
-      "DARASALAAM BANK (DEMO)\n\n" +
-      "Adeeggan waa tijaabo.",
-      "Enter here"
     );
   }
 
@@ -340,16 +335,151 @@ function openService(choice) {
     currentScreen = "other";
 
     render(
-      "TAAJ (DEMO)\n\n" +
-      "Adeeggan waa tijaabo.",
+      "TAAJ (DEMO)\n\nAdeeggan waa tijaabo.",
       "Enter here"
     );
   }
 }
 
+
+// SUBMENU SERVICE
+function openSubService(value) {
+  const menu = subMenus[activeMenu];
+  const index = Number(value) - 1;
+
+  if (value === "00") {
+    showMenu();
+    return;
+  }
+
+  if (index < 0 || index >= menu.items.length) {
+    showSubmenu(activeMenu);
+    return;
+  }
+
+  currentScreen = "other";
+
+  render(
+    menu.items[index] + "\n\n" +
+    "Adeeggan waa DEMO.\n" +
+    "Ma samaynayo isbeddel dhab ah.",
+    "Enter here"
+  );
+}
+
+
+// PROCESS SELECTION
+function processChoice(value) {
+  if (currentScreen === "menu") {
+    if (value === "00") {
+      cancel();
+      return;
+    }
+
+    if (!services[value]) {
+      showMenu();
+      return;
+    }
+
+    openService(value);
+    return;
+  }
+
+  if (currentScreen === "submenu") {
+    openSubService(value);
+    return;
+  }
+}
+
+
+// SEND BUTTON
+function submitValue() {
+  const input = document.getElementById("zaad-input");
+  const value = input.value.trim();
+
+  if (currentScreen === "pin") {
+    if (value === DEMO_PIN) {
+      showMenu();
+    } else {
+      document.getElementById("zaad-error").textContent =
+        "PIN khaldan. Demo PIN waa 4444.";
+    }
+    return;
+  }
+
+  if (currentScreen === "menu" ||
+      currentScreen === "submenu") {
+    processChoice(value);
+    return;
+  }
+
+  if (currentScreen === "balance" ||
+      currentScreen === "other") {
+    showMenu();
+    return;
+  }
+
+  if (currentScreen === "transfer-number") {
+    if (value.length < 5) {
+      document.getElementById("zaad-error").textContent =
+        "Geli lambar sax ah.";
+      return;
+    }
+
+    transferData.phone = value;
+    currentScreen = "transfer-amount";
+
+    render(
+      "Geli lacagta aad dirayso (DEMO):",
+      "Amount"
+    );
+    return;
+  }
+
+  if (currentScreen === "transfer-amount") {
+    if (!value || Number(value) <= 0) {
+      document.getElementById("zaad-error").textContent =
+        "Geli lacag sax ah.";
+      return;
+    }
+
+    transferData.amount = value;
+    currentScreen = "transfer-confirm";
+
+    render(
+      "Xogta dirista (DEMO)\n\n" +
+      "Lambarka: " + transferData.phone +
+      "\nLacagta: $" + value +
+      "\n\nLacag dhab ah lama dirayo.",
+      "Geli 1 si aad u xaqiijiso"
+    );
+    return;
+  }
+
+  if (currentScreen === "transfer-confirm") {
+    if (value === "1") {
+      render(
+        "GUUL! (DEMO)\n\n" +
+        "Tijaabada waa dhammaatay.\n" +
+        "Lacag dhab ah lama dirin.",
+        "Enter here"
+      );
+
+      currentScreen = "other";
+    } else {
+      document.getElementById("zaad-error").textContent =
+        "Geli 1 si aad u xaqiijiso.";
+    }
+  }
+}
+
+
+// CANCEL
 function cancel() {
   overlay.style.display = "none";
+
   currentScreen = "closed";
+  activeMenu = "";
   transferData = {};
   number = "";
 
@@ -358,5 +488,6 @@ function cancel() {
   document.getElementById("result").textContent = "";
 }
 
-// Qari menu-gii hore ee HTML
+
+// HIDE OLD MENU
 document.getElementById("services").style.display = "none";
