@@ -1,177 +1,121 @@
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #151821;
-}
-
-.background {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px 12px;
-}
-
+/* Phone size adjustment */
 .phone {
-  width: 100%;
-  max-width: 590px;
-  min-height: 85vh;
-  background: white;
-  border: 13px solid #08090d;
-  border-radius: 75px;
-  padding: 18px 22px 40px;
-  position: relative;
-  box-shadow: 0 10px 35px rgba(0,0,0,.5);
-}
-
-.notch {
-  width: 175px;
-  height: 44px;
-  background: black;
-  border-radius: 30px;
-  margin: 0 auto 25px;
-}
-
-.home {
-  color: #539bc6;
-  font-size: 25px;
-  margin: 20px 10px 12px;
-}
-
-h1 {
-  text-align: center;
-  font-size: 42px;
-  margin: 15px 0 35px;
-  color: #111;
-}
-
-.tabs {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 5px;
-  font-size: 16px;
-  color: #222;
-  padding: 0 5px 18px;
-  white-space: nowrap;
-}
-
-.tabs b {
-  font-weight: bold;
-}
-
-.line {
-  height: 1px;
-  background: #ddd;
-  width: 100%;
-}
-
-.number {
-  height: 85px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 35px;
-  color: #111;
-  font-weight: 500;
-  letter-spacing: 2px;
+  width: 90%;
+  max-width: 370px;
+  min-height: 650px;
+  margin: 15px auto;
+  padding: 22px 18px;
+  border: 8px solid #08090d;
+  border-radius: 48px;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
+/* Number display */
+#number {
+  min-height: 45px;
+  font-size: 27px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Keypad */
 .keypad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  max-width: 410px;
-  margin: 10px auto 0;
+  margin-top: 25px;
 }
 
 .keypad button {
   width: 100%;
-  aspect-ratio: 1 / 1;
-  max-height: 90px;
-  border: none;
+  height: 70px;
   border-radius: 50%;
-  background: #e9e9eb;
+  border: none;
+  background: #e9e9ed;
   color: #111;
-  font-size: 38px;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  font-size: 27px;
 }
 
-.keypad button:active {
-  background: #ccc;
-  transform: scale(.95);
-}
-
-.keypad small {
-  font-size: 11px;
-  margin-top: 2px;
-}
-
-.actions {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 60px;
-  margin-top: 22px;
-}
-
-.actions button {
-  width: 112px;
-  height: 112px;
-  border: none;
-  border-radius: 50%;
-  font-size: 43px;
-  cursor: pointer;
-}
-
+/* Call button */
 .call {
-  background: #10b75c;
+  background: #0bb85c;
   color: white;
-  box-shadow: 0 5px 15px #ddd;
+  border: none;
+  border-radius: 50%;
+  width: 82px;
+  height: 82px;
+  font-size: 30px;
 }
 
-.delete {
-  background: #e9e9eb;
-  color: #111;
+/* ZAAD popup */
+.services {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-height: 80%;
+  overflow-y: auto;
+  padding: 20px;
+  background: #292929;
+  color: white;
+  border-radius: 22px;
+  box-sizing: border-box;
+  box-shadow: 0 10px 35px #0007;
 }
 
-.actions button:active {
-  transform: scale(.93);
+.services h2 {
+  font-size: 23px;
+}
+
+.services h3 {
+  font-size: 19px;
+  font-weight: normal;
+}
+
+.menu-text {
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 22px 0;
+}
+
+.services input {
+  width: 100%;
+  height: 55px;
+  padding: 12px;
+  font-size: 17px;
+  border: 3px solid #e5b52b;
+  border-radius: 9px;
+  box-sizing: border-box;
+}
+
+.menu-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.menu-buttons button {
+  padding: 13px 20px;
+  background: #444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
 }
 
 @media(max-width:400px) {
   .phone {
-    border-radius: 55px;
-    padding: 15px 15px 35px;
-    min-height: 88vh;
-  }
-
-  .tabs {
-    font-size: 13px;
-  }
-
-  .keypad {
-    gap: 10px;
+    width: 92%;
+    min-height: 620px;
   }
 
   .keypad button {
-    max-height: 75px;
-    font-size: 32px;
-  }
-
-  .actions button {
-    width: 90px;
-    height: 90px;
+    height: 62px;
   }
 }
