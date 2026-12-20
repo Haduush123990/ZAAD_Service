@@ -4,52 +4,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZAAD Phone Demo</title>
+  <title>ZAAD Phone</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<div class="background">
+
   <div class="phone">
+
+    <div class="notch"></div>
+
+    <div class="home">‹ Home</div>
+
     <h1>Phone</h1>
 
-    <div id="number"></div>
+    <div class="tabs">
+      <span>Favourites</span>
+      <span>Recents</span>
+      <span>Contacts</span>
+      <b>Keypad</b>
+    </div>
+
+    <div class="line"></div>
+
+    <div id="number" class="number"></div>
 
     <div class="keypad">
+
       <button onclick="add('1')">1</button>
-      <button onclick="add('2')">2</button>
-      <button onclick="add('3')">3</button>
-      <button onclick="add('4')">4</button>
-      <button onclick="add('5')">5</button>
-      <button onclick="add('6')">6</button>
-      <button onclick="add('7')">7</button>
-      <button onclick="add('8')">8</button>
-      <button onclick="add('9')">9</button>
+      <button onclick="add('2')">2<small>ABC</small></button>
+      <button onclick="add('3')">3<small>DEF</small></button>
+
+      <button onclick="add('4')">4<small>GHI</small></button>
+      <button onclick="add('5')">5<small>JKL</small></button>
+      <button onclick="add('6')">6<small>MNO</small></button>
+
+      <button onclick="add('7')">7<small>PQRS</small></button>
+      <button onclick="add('8')">8<small>TUV</small></button>
+      <button onclick="add('9')">9<small>WXYZ</small></button>
+
       <button onclick="add('*')">*</button>
-      <button onclick="add('0')">0</button>
+      <button onclick="add('0')">0<small>+</small></button>
       <button onclick="add('#')">#</button>
+
     </div>
 
-    <button class="call" onclick="openZAAD()">☎</button>
-    <button onclick="removeLast()">⌫</button>
-
-    <div id="services" class="services">
-      <h2>ZAAD SERVICES DEMO</h2>
-      <p>1. Eeg hadhaaga</p>
-      <p>2. Lacag dirid</p>
-      <p>3. Lacag la bixid</p>
-      <p>4. Ku iibso</p>
-      <p>5. Itus dhaq-dhaqaaqaga</p>
-      <p>6. E-voucher</p>
-      <p>7. Maareynta</p>
-      <p>8. Darasalaam Bank</p>
-      <p>9. TAAJ</p>
-      <input id="choice" placeholder="Dooro adeegga">
-      <button onclick="send()">SEND</button>
-      <button onclick="cancel()">CANCEL</button>
-      <p id="result"></p>
+    <div class="actions">
+      <button class="call" onclick="openZAAD()">☎</button>
+      <button class="delete" onclick="removeLast()">⌫</button>
     </div>
+
   </div>
+</div>
 
-  <script src="script.Js"></script>
+<script src="script.js"></script>
 </body>
 </html>
