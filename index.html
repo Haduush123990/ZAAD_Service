@@ -1,83 +1,54 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="so">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZAAD Phone Simulator</title>
+  <title>ZAAD Phone Demo</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <main class="app">
-    <section class="phone">
+  <div class="phone">
+    <h1>Phone</h1>
 
-      <div class="status-bar">
-        <span>9:41</span>
-        <span>● ● ● 4G 🔋</span>
-      </div>
+    <div id="number"></div>
 
-      <div class="screen" id="screen">
+    <div class="keypad">
+      <button onclick="add('1')">1</button>
+      <button onclick="add('2')">2</button>
+      <button onclick="add('3')">3</button>
+      <button onclick="add('4')">4</button>
+      <button onclick="add('5')">5</button>
+      <button onclick="add('6')">6</button>
+      <button onclick="add('7')">7</button>
+      <button onclick="add('8')">8</button>
+      <button onclick="add('9')">9</button>
+      <button onclick="add('*')">*</button>
+      <button onclick="add('0')">0</button>
+      <button onclick="add('#')">#</button>
+    </div>
 
-        <div class="home-screen">
-          <div class="date">Sunday, December 20</div>
+    <button class="call" onclick="openZAAD()">☎</button>
+    <button onclick="removeLast()">⌫</button>
 
-          <h1>Welcome</h1>
-
-          <div class="app-grid">
-
-            <button class="app-icon" id="openPhone">
-              <span>📞</span>
-              <small>Phone</small>
-            </button>
-
-            <button class="app-icon" id="openZaad">
-              <span class="zaad-icon">ZAAD</span>
-              <small>ZAAD</small>
-            </button>
-
-            <button class="app-icon" id="openMessages">
-              <span>💬</span>
-              <small>Messages</small>
-            </button>
-
-            <button class="app-icon" id="openSettings">
-              <span>⚙️</span>
-              <small>Settings</small>
-            </button>
-
-            <button class="app-icon">
-              <span>📷</span>
-              <small>Camera</small>
-            </button>
-
-            <button class="app-icon">
-              <span>🌐</span>
-              <small>Browser</small>
-            </button>
-
-          </div>
-
-          <div class="dock">
-            <span>📞</span>
-            <span>💬</span>
-            <span>📷</span>
-            <span>⚙️</span>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="phone-bottom">
-        <span></span>
-      </div>
-
-    </section>
-
-    <p class="instruction">
-      ZAAD Phone Simulator — Demo Only
-    </p>
-  </main>
+    <div id="services" class="services">
+      <h2>ZAAD SERVICES DEMO</h2>
+      <p>1. Eeg hadhaaga</p>
+      <p>2. Lacag dirid</p>
+      <p>3. Lacag la bixid</p>
+      <p>4. Ku iibso</p>
+      <p>5. Itus dhaq-dhaqaaqaga</p>
+      <p>6. E-voucher</p>
+      <p>7. Maareynta</p>
+      <p>8. Darasalaam Bank</p>
+      <p>9. TAAJ</p>
+      <input id="choice" placeholder="Dooro adeegga">
+      <button onclick="send()">SEND</button>
+      <button onclick="cancel()">CANCEL</button>
+      <p id="result"></p>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
