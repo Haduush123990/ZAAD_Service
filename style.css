@@ -1,137 +1,76 @@
 
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
 }
 
 body {
-  min-height: 100vh;
-  background: #e8f0ec;
+  margin: 0;
+  background: #151922;
+  font-family: Arial, sans-serif;
   display: flex;
   justify-content: center;
-  align-items: center;
-}
-
-.app {
-  text-align: center;
+  padding: 20px;
 }
 
 .phone {
-  width: 340px;
-  height: 690px;
-  background: #111;
-  border: 8px solid #222;
-  border-radius: 38px;
-  padding: 10px;
-  overflow: hidden;
-  box-shadow: 0 15px 35px #0003;
-}
-
-.status-bar {
-  height: 30px;
-  color: white;
-  display: flex;
-  justify-content: space-between;
-  padding: 5px 8px;
-  font-size: 12px;
-}
-
-.screen {
-  height: 610px;
-  background: linear-gradient(160deg, #dcefe3, #f5f8f5);
-  border-radius: 25px;
-  overflow: auto;
-  padding: 20px 15px;
-}
-
-.date {
-  color: #55705e;
-  font-size: 13px;
+  background: white;
+  width: 350px;
+  min-height: 650px;
+  border-radius: 30px;
+  padding: 20px;
   text-align: center;
-  margin: 15px 0 25px;
 }
 
-.home-screen h1 {
-  color: #174f32;
-  text-align: center;
-  margin-bottom: 35px;
-  font-size: 27px;
+h1 {
+  font-size: 28px;
 }
 
-.app-grid {
+#number {
+  height: 55px;
+  font-size: 25px;
+  margin: 15px;
+}
+
+.keypad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 25px 12px;
+  gap: 12px;
 }
 
-.app-icon {
+.keypad button {
+  height: 65px;
   border: none;
-  background: transparent;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  border-radius: 50%;
+  font-size: 25px;
+  background: #eeeef0;
 }
 
-.app-icon span {
-  width: 55px;
-  height: 55px;
-  border-radius: 16px;
-  background: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 27px;
-  box-shadow: 0 4px 10px #0001;
-}
-
-.app-icon .zaad-icon {
-  background: #078b43;
+.call {
+  background: #13b85b;
   color: white;
-  font-size: 15px;
-  font-weight: bold;
+  border: none;
+  padding: 18px;
+  border-radius: 50%;
+  margin: 20px;
+  font-size: 22px;
 }
 
-.app-icon small {
-  color: #263b2d;
-  font-size: 12px;
+.services {
+  display: none;
+  background: #292929;
+  color: white;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: left;
 }
 
-.dock {
-  margin-top: 65px;
-  padding: 13px;
-  background: #ffffffa8;
-  border-radius: 20px;
-  display: flex;
-  justify-content: space-around;
-  font-size: 23px;
+.services input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
 }
 
-.phone-bottom {
-  height: 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.phone-bottom span {
-  width: 90px;
-  height: 4px;
-  background: white;
-  border-radius: 10px;
-}
-
-.instruction {
-  margin-top: 15px;
-  color: #174f32;
-  font-size: 13px;
-}
-
-@media (max-width: 400px) {
-  .phone {
-    width: 310px;
-  }
+.services button {
+  padding: 10px 20px;
+  cursor: pointer;
 }
