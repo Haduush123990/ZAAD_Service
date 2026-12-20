@@ -1,21 +1,17 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
-
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
 body {
   min-height: 100vh;
+  background: #e8f0ec;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 25px;
-  font-family: 'DM Sans', Arial, sans-serif;
-  background: linear-gradient(135deg, #e9e5d8, #c9d8c5);
-  color: #183b2d;
 }
 
 .app {
@@ -25,96 +21,117 @@ body {
 .phone {
   width: 340px;
   height: 690px;
-  padding: 13px;
-  border: 5px solid #183b2d;
-  border-radius: 42px;
-  background: #183b2d;
-  box-shadow: 0 25px 60px #183b2d45;
+  background: #111;
+  border: 8px solid #222;
+  border-radius: 38px;
+  padding: 10px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px #0003;
 }
 
-.phone-top {
-  height: 35px;
-  padding: 0 12px;
+.status-bar {
+  height: 30px;
+  color: white;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  color: #f4d58a;
+  padding: 5px 8px;
   font-size: 12px;
-  font-weight: 700;
 }
 
 .screen {
-  height: 590px;
-  overflow: hidden;
+  height: 610px;
+  background: linear-gradient(160deg, #dcefe3, #f5f8f5);
   border-radius: 25px;
-  background: #f7f5ec;
+  overflow: auto;
+  padding: 20px 15px;
+}
+
+.date {
+  color: #55705e;
+  font-size: 13px;
   text-align: center;
-}
-
-.phone-bottom {
-  height: 25px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.phone-bottom span {
-  width: 75px;
-  height: 4px;
-  border-radius: 10px;
-  background: #f4d58a;
-}
-
-.home-screen {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-}
-
-.logo {
-  width: 100px;
-  height: 100px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #1c543c;
-  color: #f4d58a;
-  font-size: 25px;
-  font-weight: 700;
-  border: 4px solid #d9b45d;
-  margin-bottom: 25px;
+  margin: 15px 0 25px;
 }
 
 .home-screen h1 {
-  font-size: 23px;
-  margin-bottom: 8px;
+  color: #174f32;
+  text-align: center;
+  margin-bottom: 35px;
+  font-size: 27px;
 }
 
-.home-screen p {
-  color: #718176;
-  font-size: 13px;
-  margin-bottom: 30px;
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px 12px;
 }
 
-button {
+.app-icon {
   border: none;
+  background: transparent;
   cursor: pointer;
-  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
-#openPhone {
-  padding: 13px 30px;
-  border-radius: 25px;
-  background: #1c543c;
-  color: #fff;
-  font-weight: 700;
+.app-icon span {
+  width: 55px;
+  height: 55px;
+  border-radius: 16px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+  box-shadow: 0 4px 10px #0001;
+}
+
+.app-icon .zaad-icon {
+  background: #078b43;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.app-icon small {
+  color: #263b2d;
+  font-size: 12px;
+}
+
+.dock {
+  margin-top: 65px;
+  padding: 13px;
+  background: #ffffffa8;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-around;
+  font-size: 23px;
+}
+
+.phone-bottom {
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.phone-bottom span {
+  width: 90px;
+  height: 4px;
+  background: white;
+  border-radius: 10px;
 }
 
 .instruction {
-  margin-top: 17px;
-  font-size: 12px;
-  color: #315340;
+  margin-top: 15px;
+  color: #174f32;
+  font-size: 13px;
+}
+
+@media (max-width: 400px) {
+  .phone {
+    width: 310px;
+  }
 }
