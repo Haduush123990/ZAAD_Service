@@ -3,6 +3,7 @@ const screen = document.getElementById("screen");
 let currentPage = "home";
 
 function render(content) {
+  if (!screen) return;
   screen.innerHTML = content;
 }
 
@@ -18,7 +19,10 @@ function homePage() {
     </div>
   `);
 
-  document.getElementById("openPhone").onclick = dialerPage;
+  const openPhoneBtn = document.getElementById("openPhone");
+  if (openPhoneBtn) {
+    openPhoneBtn.onclick = dialerPage;
+  }
 }
 
 function dialerPage() {
@@ -44,7 +48,9 @@ function dialerPage() {
   const input = document.getElementById("dialNumber");
 
   document.querySelectorAll(".key").forEach(button => {
-    button.onclick = () => input.value += button.dataset.number;
+    button.onclick = () => {
+      input.value += button.dataset.number;
+    };
   });
 
   document.getElementById("clearButton").onclick = () => {
@@ -273,102 +279,4 @@ function voucherMenu() {
   showMenu("E-voucher (Recharge)", [
     "1. Ku hadal (Prepaid)",
     "2. Internet",
-    "3. Kaafiye",
-    "0. Back"
-  ], {
-    "1": () => showPrompt("Ku hadal (Prepaid)", "Fadlan geli Mobile-ka", number => {
-      showPrompt("Ku hadal (Prepaid)", "Fadlan geli lacagta", amount => {
-        confirmTransaction(`Ma hubtaa inaad ku shubtid ${number} lacag dhan $${amount}?`);
-      }, "Geli lacagta");
-    }, "Geli Mobile-ka"),
-    "2": internetMenu,
-    "3": () => showPrompt("Kaafiye", "Fadlan geli Mobile-ka", mainMenu),
-    "0": mainMenu
-  });
-}
-
-function internetMenu() {
-  showMenu("Internet", [
-    "1. Ku shubo (Internet)",
-    "2. Ugu shub qof kale",
-    "00. Ka bax"
-  ], {
-    "1": () => internetBundles(false),
-    "2": () => showPrompt("Internet", "Fadlan geli Mobile-ka", () => internetBundles(true), "Geli Mobile-ka"),
-    "00": mainMenu
-  });
-}
-
-function internetBundles(other) {
-  showMenu("Internet", [
-    "0. KEYNAAN $0.5",
-    "1. FURSADA MAANTA-$1",
-    "2. UNLIMITED",
-    "3. XIDHMO FURAN",
-    "4. XIDHMO CASRI AH",
-    "00. Back"
-  ], {
-    "0": () => confirmTransaction("Ma hubtaa inaad dooratay KEYNAAN $0.5?"),
-    "1": () => confirmTransaction("Ma hubtaa inaad dooratay FURSADA MAANTA-$1?"),
-    "2": () => confirmTransaction("Ma hubtaa inaad dooratay UNLIMITED?"),
-    "3": () => confirmTransaction("Ma hubtaa inaad dooratay XIDHMO FURAN?"),
-    "4": () => confirmTransaction("Ma hubtaa inaad dooratay XIDHMO CASRI AH?"),
-    "00": internetMenu
-  });
-}
-
-function managementMenu() {
-  showMenu("Maareynta", [
-    "1. Change PIN",
-    "2. SIM management",
-    "3. Language",
-    "4. Lost mobile",
-    "5. Activate WAAFI",
-    "0. Back"
-  ], {
-    "1": () => showPrompt("Change PIN", "Fadlan geli PIN-ka cusub", mainMenu),
-    "2": () => showPrompt("SIM management", "Dooro SIM management", mainMenu),
-    "3": () => showPrompt("Language", "Dooro luqadda", mainMenu),
-    "4": () => showPrompt("Lost mobile", "Fadlan geli xogta", mainMenu),
-    "5": () => showPrompt("Activate WAAFI", "Fadlan geli xogta", mainMenu),
-    "0": mainMenu
-  });
-}
-
-function bankMenu() {
-  showMenu("Darasalaam Bank", [
-    "1. Bank balance",
-    "2. Transfer",
-    "3. Deposit",
-    "4. Withdrawal",
-    "5. Mini statement",
-    "6. Account information",
-    "7. Back",
-    "0. Back"
-  ], {
-    "1": () => showPrompt("Darasalaam Bank", "Bank balance", mainMenu),
-    "2": () => showPrompt("Darasalaam Bank", "Fadlan geli account-ka", mainMenu),
-    "3": () => showPrompt("Darasalaam Bank", "Fadlan geli lacagta", mainMenu),
-    "4": () => showPrompt("Darasalaam Bank", "Fadlan geli lacagta", mainMenu),
-    "5": () => showPrompt("Darasalaam Bank", "Mini statement", mainMenu),
-    "6": () => showPrompt("Darasalaam Bank", "Account information", mainMenu),
-    "7": mainMenu,
-    "0": mainMenu
-  });
-}
-
-function taajMenu() {
-  showMenu("TAAJ", [
-    "1. Xawaalad dirid",
-    "2. Xogta Xawaalada",
-    "3. La xiriir Taaj",
-    "0. Back"
-  ], {
-    "1": () => showPrompt("Xawaalad dirid", "Fadlan geli xogta", mainMenu),
-    "2": () => showPrompt("Xogta Xawaalada", "Fadlan geli xogta", mainMenu),
-    "3": () => showPrompt("La xiriir Taaj", "La xiriir Taaj", mainMenu),
-    "0": mainMenu
-  });
-}
-
-document.getElementById("openPhone").onclick = dialerPage;
+    "3. Kaaf
