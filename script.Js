@@ -1,128 +1,389 @@
 
-const services = [
-    "Eeg hadhaagaga",
-    "Lacag dirid",
-    "Lacag la bixid",
-    "Ku iibso",
-    "Xog dhaqdhaqaaqa",
-    "E-voucher (Recharge)",
-    "Maareynta",
-    "Darasalaam Bank",
-    "TAAJ",
-    "Ka bax"
-];
+const screen = document.getElementById("screen");
 
-const submenus = {
-    4: ["Dhaqdhaqaaqa kaliya", "Warbixin Kooban"],
-    5: ["Ku hadal (Prepaid)", "Internet", "Kaafiye"],
-    6: [
-        "Change PIN",
-        "SIM management",
-        "Language",
-        "Lost mobile",
-        "Activate WAAFI"
-    ],
-    7: [
-        "Akoonkayga",
-        "Lacag dhigasho",
-        "Lacag la bixid",
-        "Xogta akoonka"
-    ],
-    8: [
-        "Xawaalad dirid",
-        "Xogta Xawaalada",
-        "La xiriir"
-    ]
-};
+let currentPage = "home";
+let currentFlow = "";
+let previousPage = "menu";
 
-function login() {
-    const pin = document.getElementById("pin");
-
-    if (!/^[0-9]{4,6}$/.test(pin.value)) {
-        alert("Geli PIN tijaabo ah oo 4 ilaa 6 lambar ah.");
-        return;
-    }
-
-    // PIN-ka demo-ga lama kaydinayo.
-    pin.value = "";
-
-    showMenu();
+function render(content) {
+  screen.innerHTML = content;
 }
 
-function showMenu() {
-    document.getElementById("title").innerText =
-        "<-ZAAD SERVICES->";
+function homePage() {
+  currentPage = "home";
 
-    let html = "";
+  render(`
+    <div class="home-screen">
+      <div class="logo">ZAAD</div>
+      <h1>Mobile Money</h1>
+      <p>Simple. Secure. Convenient.</p>
+      <button id="openPhone">Open Phone</button>
+    </div>
+  `);
 
-    services.forEach((service, index) => {
-        html += `
-            <button class="menu-option"
-                onclick="selectService(${index})">
-                ${index + 1}. ${service}
-            </button>
-        `;
-    });
-
-    document.getElementById("content").innerHTML = html;
+  document.getElementById("openPhone").onclick = dialerPage;
 }
 
-function selectService(index) {
+function dialerPage() {
+  currentPage = "dialer";
 
-    if (index === 9) {
-        document.getElementById("title").innerText = "ZAAD";
-        document.getElementById("content").innerHTML =
-            "<p>Waad ka baxday demo-ga.</p>";
-        return;
-    }
+  render(`
+    <div class="dialer">
+      <h2>Phone</h2>
+      <input id="dialNumber" placeholder="Enter number" readonly>
 
-    if (submenus[index]) {
-        showSubmenu(index);
+      <div class="keypad">
+        ${["1","2","3","4","5","6","7","8","9","*","0","#"].map(n =>
+          `<button class="key" data-number="${n}">${n}</button>`
+        ).join("")}
+      </div>
+
+      <button class="call-button" id="callButton">CALL</button>
+      <button class="back-button" id="backHome">Back</button>
+    </div>
+  `);
+
+  const input = document.getElementById("dialNumber");
+
+  document.querySelectorAll(".key").forEach(button => {
+    button.onclick = () => {
+      input.value += button.dataset.number;
+    };
+  });
+
+  document.getElementById("callButton").onclick = () => {
+    if (input.value === "*888#") {
+      pinPage();
     } else {
-        showMessage(services[index]);
+      alert("Please dial *888#");
     }
+  };
+
+  document.getElementById("backHome").onclick = homePage;
 }
 
-function showSubmenu(index) {
-    document.getElementById("title").innerText =
-        services[index];
+function pinPage() {
+  currentPage = "pin";
 
-    let html = "";
+  render(`
+    <div class="ussd">
+      <h2>ZAAD</h2>
+      <p>Fadlan geli PIN-ka</p>
 
-    submenus[index].forEach((item, i) => {
-        html += `
-            <button class="menu-option"
-                onclick="showMessage('${item}')">
-                ${i + 1}. ${item}
-            </button>
-        `;
-    });
+      <input id="pinInput" type="password"
+        maxlength="4" placeholder="PIN">
 
-    html += `
-        <div class="actions">
-            <button onclick="showMenu()">BACK</button>
-            <button onclick="showMenu()">CANCEL</button>
-        </div>
-    `;
+      <div class="actions">
+        <button id="cancelPin">CANCEL</button>
+        <button id="sendPin">SEND</button>
+      </div>
+    </div>
+  `);
 
-    document.getElementById("content").innerHTML = html;
+  document.getElementById("sendPin").onclick = () => {
+    if (document.getElementById("pinInput").value === "1234") {
+      mainMenu();
+    } else {
+      alert("PIN khaldan. Mar kale isku day.");
+    }
+  };
+
+  document.getElementById("cancelPin").onclick = dialerPage;
 }
 
-function showMessage(item) {
-    document.getElementById("title").innerText =
-        "ZAAD SERVICES";
+function mainMenu() {
+  currentPage = "menu";
 
-    document.getElementById("content").innerHTML = `
-        <p>${item}</p>
-        <p>Adeeggan waa DEMO.</p>
-        <div class="actions">
-            <button onclick="showMenu()">BACK</button>
-            <button onclick="showMenu()">CANCEL</button>
-        </div>
-    `;
+  render(`
+    <div class="ussd">
+      <h2>ZAAD</h2>
+
+      <div class="menu-text">
+        <p>1. Eeg hadhaagaga</p>
+        <p>2. Lacag dirid</p>
+        <p>3. Lacag la bixid</p>
+        <p>4. Ku iibso</p>
+        <p>5. Xog dhaqdhaqaaqa</p>
+        <p>6. E-voucher (Recharge)</p>
+        <p>7. Maareynta</p>
+        <p>8. Darasalaam Bank</p>
+        <p>9. TAAJ</p>
+        <p>10. Ka bax</p>
+      </div>
+
+      <input id="menuInput" placeholder="Dooro adeeg">
+
+      <div class="actions">
+        <button id="cancelMenu">CANCEL</button>
+        <button id="sendMenu">SEND</button>
+      </div>
+    </div>
+  `);
+
+  document.getElementById("sendMenu").onclick = () => {
+    const choice = document.getElementById("menuInput").value.trim();
+
+    const options = {
+      "1": balance,
+      "2": sendMoney,
+      "3": withdraw,
+      "4": buy,
+      "5": historyMenu,
+      "6": voucherMenu,
+      "7": managementMenu,
+      "8": bankMenu,
+      "9": taajMenu,
+      "10": homePage,
+      "00": homePage
+    };
+
+    if (options[choice]) {
+      options[choice]();
+    } else {
+      alert("Doorasho khaldan.");
+    }
+  };
+
+  document.getElementById("cancelMenu").onclick = homePage;
 }
 
-function cancel() {
-    document.getElementById("pin").value = "";
-    alert("Waad joojisay adeegga.");
+function showPrompt(title, message, next, placeholder = "Geli xogta") {
+  currentPage = "prompt";
+
+  render(`
+    <div class="ussd">
+      <h2>${title}</h2>
+      <p>${message}</p>
+
+      <input id="flowInput" placeholder="${placeholder}">
+
+      <div class="actions">
+        <button id="cancelFlow">CANCEL</button>
+        <button id="sendFlow">SEND</button>
+      </div>
+    </div>
+  `);
+
+  document.getElementById("sendFlow").onclick = () => {
+    const value = document.getElementById("flowInput").value.trim();
+
+    if (!value) {
+      alert("Fadlan xogta geli.");
+      return;
+    }
+
+    next(value);
+  };
+
+  document.getElementById("cancelFlow").onclick = mainMenu;
 }
+
+function balance() {
+  showPrompt("ZAAD", "Hadhaaga demo-gaagu waa $125.00", mainMenu);
+}
+
+function sendMoney() {
+  showPrompt("Lacag dirid", "Fadlan geli Mobile-ka", number => {
+    showPrompt("Lacag dirid", "Fadlan geli lacagta", amount => {
+      confirmTransaction(
+        `DEMO: Ma hubtaa inaad u dirto ${number} lacag dhan ${amount}?`
+      );
+    }, "Geli lacagta");
+  }, "Geli mobile-ka");
+}
+
+function withdraw() {
+  showPrompt("Lacag la bixid", "Fadlan geli Agent ID", agent => {
+    showPrompt("Lacag la bixid", "Fadlan geli lacagta", amount => {
+      confirmTransaction(
+        `DEMO: Ma hubtaa inaad kala baxdo ${amount} agent ${agent}?`
+      );
+    }, "Geli lacagta");
+  }, "Geli Agent ID");
+}
+
+function buy() {
+  showPrompt("Ku iibso", "Fadlan geli Merchant ID", merchant => {
+    showPrompt("Ku iibso", "Fadlan geli lacagta", amount => {
+      confirmTransaction(
+        `DEMO: Ma hubtaa inaad ku iibsatid ${amount} Merchant ${merchant}?`
+      );
+    }, "Geli lacagta");
+  }, "Geli Merchant ID");
+}
+
+function confirmTransaction(message) {
+  render(`
+    <div class="ussd">
+      <h2>ZAAD</h2>
+      <p>${message}</p>
+
+      <div class="actions">
+        <button id="noButton">CANCEL</button>
+        <button id="yesButton">Haa</button>
+      </div>
+    </div>
+  `);
+
+  document.getElementById("yesButton").onclick = () => {
+    render(`
+      <div class="ussd">
+        <h2>ZAAD</h2>
+        <p>Demo completed. Thank you!</p>
+        <button id="doneButton">CLOSE</button>
+      </div>
+    `);
+
+    document.getElementById("doneButton").onclick = mainMenu;
+  };
+
+  document.getElementById("noButton").onclick = mainMenu;
+}
+
+function showMenu(title, items, handlers = {}) {
+  render(`
+    <div class="ussd">
+      <h2>${title}</h2>
+
+      <div class="menu-text">
+        ${items.map(item => `<p>${item}</p>`).join("")}
+      </div>
+
+      <input id="menuInput" placeholder="Dooro adeeg">
+
+      <div class="actions">
+        <button id="cancelMenu">CANCEL</button>
+        <button id="sendMenu">SEND</button>
+      </div>
+    </div>
+  `);
+
+  document.getElementById("sendMenu").onclick = () => {
+    const choice = document.getElementById("menuInput").value.trim();
+
+    if (handlers[choice]) {
+      handlers[choice]();
+    } else {
+      alert("Doorasho khaldan.");
+    }
+  };
+
+  document.getElementById("cancelMenu").onclick = mainMenu;
+}
+
+function historyMenu() {
+  showMenu("Xog dhaqdhaqaaqa", [
+    "1. Dhaqdhaqaaga kaliya",
+    "2. Warbixin Kooban",
+    "0. Back"
+  ], {
+    "1": () => showPrompt("ZAAD", "Dhaqdhaqaaga kaliya", mainMenu),
+    "2": () => showPrompt("ZAAD", "Warbixin Kooban", mainMenu),
+    "0": mainMenu
+  });
+}
+
+function voucherMenu() {
+  showMenu("E-voucher (Recharge)", [
+    "1. Ku hadal (Prepaid)",
+    "2. Internet",
+    "3. Kaafiye",
+    "0. Back"
+  ], {
+    "1": () => showPrompt("Ku hadal (Prepaid)", "Fadlan geli Mobile-ka", number => {
+      showPrompt("Ku hadal (Prepaid)", "Fadlan geli lacagta", amount => {
+        confirmTransaction(`DEMO: ${number} - ${amount}`);
+      }, "Geli lacagta");
+    }, "Geli Mobile-ka"),
+
+    "2": internetMenu,
+    "3": () => showPrompt("Kaafiye", "Fadlan geli Mobile-ka", mainMenu),
+    "0": mainMenu
+  });
+}
+
+function internetMenu() {
+  showMenu("Internet", [
+    "1. Ku shubo (Internet)",
+    "2. Ugu shub qof kale",
+    "00. Ka bax"
+  ], {
+    "1": () => internetBundles(false),
+    "2": () => showPrompt("Internet", "Fadlan geli Mobile-ka", () => internetBundles(true), "Geli Mobile-ka"),
+    "00": mainMenu
+  });
+}
+
+function internetBundles(other) {
+  showMenu("Internet", [
+    "0. KEYNAAN $0.5",
+    "1. FURSADA MAANTA-$1",
+    "2. UNLIMITED",
+    "3. XUDHMO FURAN",
+    "4. XIDHMO CASRI AH",
+    "00. Back"
+  ], {
+    "0": () => confirmTransaction("DEMO: KEYNAAN $0.5"),
+    "1": () => confirmTransaction("DEMO: FURSADA MAANTA-$1"),
+    "2": () => confirmTransaction("DEMO: UNLIMITED"),
+    "3": () => confirmTransaction("DEMO: XUDHMO FURAN"),
+    "4": () => confirmTransaction("DEMO: XIDHMO CASRI AH"),
+    "00": internetMenu
+  });
+}
+
+function managementMenu() {
+  showMenu("Maareynta", [
+    "1. Change PIN",
+    "2. SIM management",
+    "3. Language",
+    "4. Lost mobile",
+    "5. Activate WAAFI",
+    "0. Back"
+  ], {
+    "1": () => showPrompt("Change PIN", "Demo: geli PIN cusub", mainMenu),
+    "2": () => showPrompt("SIM management", "Demo SIM management", mainMenu),
+    "3": () => showPrompt("Language", "Dooro luqadda", mainMenu),
+    "4": () => showPrompt("Lost mobile", "Demo lost mobile", mainMenu),
+    "5": () => showPrompt("Activate WAAFI", "Demo WAAFI", mainMenu),
+    "0": mainMenu
+  });
+}
+
+function bankMenu() {
+  showMenu("Darasalaam Bank", [
+    "1. Bank balance",
+    "2. Transfer",
+    "3. Deposit",
+    "4. Withdrawal",
+    "5. Mini statement",
+    "6. Account information",
+    "7. Back",
+    "0. Back"
+  ], {
+    "1": () => showPrompt("Darasalaam Bank", "Demo bank balance", mainMenu),
+    "2": () => showPrompt("Darasalaam Bank", "Demo account", mainMenu),
+    "3": () => showPrompt("Darasalaam Bank", "Demo deposit", mainMenu),
+    "4": () => showPrompt("Darasalaam Bank", "Demo withdrawal", mainMenu),
+    "5": () => showPrompt("Darasalaam Bank", "Demo mini statement", mainMenu),
+    "6": () => showPrompt("Darasalaam Bank", "Demo account information", mainMenu),
+    "7": mainMenu,
+    "0": mainMenu
+  });
+}
+
+function taajMenu() {
+  showMenu("TAAJ", [
+    "1. Xawaalad dirid",
+    "2. Xogta Xawaalada",
+    "3. La xiriir Taaj",
+    "0. Back"
+  ], {
+    "1": () => showPrompt("Xawaalad dirid", "Demo xogta xawaalada", mainMenu),
+    "2": () => showPrompt("Xogta Xawaalada", "Demo xogta", mainMenu),
+    "3": () => showPrompt("La xiriir Taaj", "Demo Taaj", mainMenu),
+    "0": mainMenu
+  });
+}
+
+homePage();
