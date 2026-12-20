@@ -83,11 +83,22 @@ document.querySelectorAll("[data-key]").forEach(btn => {
 });
 
 function backspace() {
-  number.value = number.value.slice(0, -1);
+  if (page === "dial") {
+    number.value = number.value.slice(0, -1);
+  } else {
+    ussdInput.value = ussdInput.value.slice(0, -1);
+    ussdInput.focus();
+  }
 }
 
 document.getElementById("clearBtn").onclick = backspace;
-document.getElementById("clearAllBtn").onclick = () => number.value = "";
+document.getElementById("clearAllBtn").onclick = () => {
+  if (page === "dial") {
+    number.value = "";
+  } else {
+    ussdInput.value = "";
+  }
+};
 
 callBtn.onclick = () => {
   if (number.value === "*888#") {
@@ -127,7 +138,7 @@ function process(choice) {
 
   if (step === "main") {
     if (menus[choice]) {
-      history.push({step, text: mainMenu});
+      history.push({ step, text: mainMenu });
       step = choice;
       show(menus[choice]);
       return;
@@ -141,11 +152,7 @@ function process(choice) {
       "6": ["Geli lambarka E-voucher:", "voucher"]
     };
 
-    if (choice === "5") {
-      history.push({step, text: mainMenu});
-      step = "5";
-      show(menus["5"]);
-    } else if (choice in actions) {
+    if (choice in actions) {
       const [message, next] = actions[choice];
       ask(message, next);
     } else {
@@ -205,4 +212,3 @@ ussdInput.addEventListener("keydown", event => {
   }
 });
 
-document.getElementById("cancelBtn").onclick = backToDialer;
