@@ -1,73 +1,42 @@
 
-const screen = document.getElementById("screen");
+let number = "";
 
-function showHome() {
-  screen.innerHTML = `
-    <div class="home-screen">
-      <div class="date">Sunday, December 20</div>
-      <h1>Welcome</h1>
-
-      <div class="app-grid">
-        <button class="app-icon" onclick="openPhone()">
-          <span>📞</span><small>Phone</small>
-        </button>
-
-        <button class="app-icon" onclick="openZaad()">
-          <span class="zaad-icon">ZAAD</span>
-          <small>ZAAD</small>
-        </button>
-
-        <button class="app-icon" onclick="openMessages()">
-          <span>💬</span><small>Messages</small>
-        </button>
-
-        <button class="app-icon" onclick="openSettings()">
-          <span>⚙️</span><small>Settings</small>
-        </button>
-      </div>
-
-      <div class="dock">📞　💬　📷　⚙️</div>
-    </div>
-  `;
+function add(value) {
+  number += value;
+  document.getElementById("number").textContent = number;
 }
 
-function openPhone() {
-  screen.innerHTML = `
-    <h2>📞 Phone</h2>
-    <p>Phone Simulator</p>
-    <button onclick="showHome()">Back to Home</button>
-  `;
+function removeLast() {
+  number = number.slice(0, -1);
+  document.getElementById("number").textContent = number;
 }
 
-function openZaad() {
-  screen.innerHTML = `
-    <h2 style="color:#078b43">ZAAD</h2>
-    <h3>Welcome to ZAAD</h3>
-    <p>Choose a service</p>
-    <button>Check Balance (Demo)</button>
-    <button>Services (Demo)</button>
-    <p><strong>DEMO ONLY</strong></p>
-    <button onclick="showHome()">Back to Home</button>
-  `;
+function openZAAD() {
+  document.getElementById("services").style.display = "block";
 }
 
-function openMessages() {
-  screen.innerHTML = `
-    <h2>💬 Messages</h2>
-    <p>No messages</p>
-    <button onclick="showHome()">Back to Home</button>
-  `;
+function send() {
+  let choice = document.getElementById("choice").value;
+
+  let names = {
+    "1": "Eeg hadhaaga",
+    "2": "Lacag dirid",
+    "3": "Lacag la bixid",
+    "4": "Ku iibso",
+    "5": "Itus dhaq-dhaqaaqaga",
+    "6": "E-voucher",
+    "7": "Maareynta",
+    "8": "Darasalaam Bank",
+    "9": "TAAJ"
+  };
+
+  document.getElementById("result").textContent =
+    names[choice]
+      ? "Waxaad dooratay: " + names[choice] + " (Demo)"
+      : "Dooro lambar sax ah.";
 }
 
-function openSettings() {
-  screen.innerHTML = `
-    <h2>⚙️ Settings</h2>
-    <p>Phone Settings</p>
-    <button onclick="showHome()">Back to Home</button>
-  `;
+function cancel() {
+  document.getElementById("choice").value = "";
+  document.getElementById("result").textContent = "";
 }
-
-document.getElementById("openPhone").onclick = openPhone;
-document.getElementById("openZaad").onclick = openZaad;
-document.getElementById("openMessages").onclick = openMessages;
-document.getElementById("openSettings").onclick = openSettings;
