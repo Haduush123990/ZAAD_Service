@@ -3,33 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZAAD Mobile Simulator</title>
+  <title>ZAAD Service Simulator</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <main class="app">
-    <section class="phone">
-      <div class="phone-top">
-        <span>ZAAD</span>
-        <span>● ● ● 4G</span>
-      </div>
+    <div class="iphone-frame">
+      <div class="dynamic-island" aria-hidden="true"></div>
 
-      <div class="screen" id="screen">
-        <div class="home-screen">
-          <div class="logo">ZAAD</div>
-          <h1>Mobile Money</h1>
-          <p>Simple. Secure. Convenient.</p>
-          <button type="button" id="openPhone">Open Phone</button>
+      <div class="phone-screen" id="phoneScreen">
+        <div class="phone-top-bar">
+          <button type="button" class="home-link" id="homeBtn">&lt; Home</button>
+          <h1>Phone</h1>
+          <span class="spacer"></span>
+        </div>
+
+        <nav class="tabs" aria-label="Phone tabs">
+          <button type="button" class="tab" data-tab="favourites">Favourites</button>
+          <button type="button" class="tab" data-tab="recents">Recents</button>
+          <button type="button" class="tab" data-tab="contacts">Contacts</button>
+          <button type="button" class="tab active" data-tab="keypad">Keypad</button>
+        </nav>
+
+        <div class="tab-content" id="tabContent">
+          <div class="dial-display" id="dialDisplay" aria-live="polite"></div>
+
+          <div class="keypad-grid" id="keypadGrid">
+            <button type="button" class="key-btn" data-key="1"><span>1</span><small>&nbsp;</small></button>
+            <button type="button" class="key-btn" data-key="2"><span>2</span><small>ABC</small></button>
+            <button type="button" class="key-btn" data-key="3"><span>3</span><small>DEF</small></button>
+            <button type="button" class="key-btn" data-key="4"><span>4</span><small>GHI</small></button>
+            <button type="button" class="key-btn" data-key="5"><span>5</span><small>JKL</small></button>
+            <button type="button" class="key-btn" data-key="6"><span>6</span><small>MNO</small></button>
+            <button type="button" class="key-btn" data-key="7"><span>7</span><small>PQRS</small></button>
+            <button type="button" class="key-btn" data-key="8"><span>8</span><small>TUV</small></button>
+            <button type="button" class="key-btn" data-key="9"><span>9</span><small>WXYZ</small></button>
+            <button type="button" class="key-btn" data-key="*"><span>*</span><small>&nbsp;</small></button>
+            <button type="button" class="key-btn" data-key="0"><span>0</span><small>+</small></button>
+            <button type="button" class="key-btn" data-key="#"><span>#</span><small>&nbsp;</small></button>
+          </div>
+
+          <div class="dial-actions">
+            <button type="button" class="call-btn" id="callBtn" aria-label="Call USSD">☎</button>
+            <button type="button" class="backspace-btn" id="backspaceBtn" aria-label="Delete">⌫</button>
+          </div>
         </div>
       </div>
 
-      <div class="phone-bottom">
-        <span></span>
+      <!-- USSD Modal (sida sawirradaada) -->
+      <div class="ussd-overlay" id="ussdOverlay" hidden>
+        <div class="ussd-modal" role="dialog" aria-modal="true" aria-labelledby="ussdTitle">
+          <div class="ussd-header" id="ussdTitle">ZAAD</div>
+          <div class="ussd-body" id="ussdBody"></div>
+          <input
+            type="text"
+            id="ussdInput"
+            class="ussd-input"
+            placeholder="Enter here"
+            autocomplete="off"
+          >
+          <div class="ussd-buttons">
+            <button type="button" id="ussdCancel" class="ussd-btn">CANCEL</button>
+            <button type="button" id="ussdSend" class="ussd-btn">SEND</button>
+          </div>
+        </div>
       </div>
-    </section>
-
-    <p class="instruction">Demo simulator — no real transactions.</p>
+    </div>
   </main>
 
   <script src="script.js"></script>
