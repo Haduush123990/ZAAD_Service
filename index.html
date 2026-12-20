@@ -3,92 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZAAD Service</title>
+  <title>ZAAD Mobile Simulator</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="phone">
-  <div class="speaker" aria-hidden="true"></div>
-
-  <div class="screen">
-    <div class="status-bar" aria-hidden="true">
-      <span>9:41</span>
-      <span>● ● ●</span>
-    </div>
-
-    <div class="dialer">
-      <h3 class="dialer-title">Phone</h3>
-
-      <div class="number-area">
-        <input
-          type="text"
-          id="number"
-          readonly
-          aria-label="Lambarka aad qortay"
-          placeholder="Geli USSD..."
-        >
-        <button
-          type="button"
-          class="delete-btn"
-          id="clearBtn"
-          aria-label="Tirtir hal xaraf"
-          title="Tirtir hal xaraf"
-        >⌫</button>
+  <main class="app">
+    <section class="phone">
+      <div class="phone-top">
+        <span>ZAAD</span>
+        <span>● ● ● 4G</span>
       </div>
 
-      <div class="keypad" role="group" aria-label="Keypad">
-        <button type="button" data-key="1">1</button>
-        <button type="button" data-key="2">2</button>
-        <button type="button" data-key="3">3</button>
-        <button type="button" data-key="4">4</button>
-        <button type="button" data-key="5">5</button>
-        <button type="button" data-key="6">6</button>
-        <button type="button" data-key="7">7</button>
-        <button type="button" data-key="8">8</button>
-        <button type="button" data-key="9">9</button>
-        <button type="button" data-key="*">*</button>
-        <button type="button" data-key="0">0</button>
-        <button type="button" data-key="#">#</button>
+      <div class="screen" id="screen">
+        <div class="home-screen">
+          <div class="logo">ZAAD</div>
+          <h1>Mobile Money</h1>
+          <p>Simple. Secure. Convenient.</p>
+          <button type="button" id="openPhone">Open Phone</button>
+        </div>
       </div>
 
-      <div class="call-row">
-        <button
-          type="button"
-          class="call-btn"
-          id="callBtn"
-          aria-label="Wac"
-          title="Wac"
-        >☎</button>
-        <button
-          type="button"
-          class="delete-small"
-          id="clearAllBtn"
-          aria-label="Tirtir dhammaan"
-          title="Tirtir dhammaan"
-        >C</button>
+      <div class="phone-bottom">
+        <span></span>
       </div>
-    </div>
+    </section>
 
-    <div class="ussd-screen" id="ussdScreen" hidden>
-      <div class="ussd-top">ZAAD SERVICE</div>
-      <div class="ussd-content" id="ussdContent" aria-live="polite"></div>
+    <p class="instruction">Demo simulator — no real transactions.</p>
+  </main>
 
-      <div class="ussd-input-area">
-        <input
-          type="text"
-          id="ussdInput"
-          inputmode="numeric"
-          autocomplete="off"
-          aria-label="Geli jawaabta USSD"
-        >
-        <button type="button" id="sendBtn">SEND</button>
-        <button type="button" id="cancelBtn">CANCEL</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
