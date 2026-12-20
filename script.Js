@@ -3,7 +3,7 @@ let number = "";
 let currentScreen = "closed";
 let transferData = {};
 
-const DEMO_PIN = "1234";
+const DEMO_PIN = "4444";
 
 const services = {
   "1": "Eeg hadhaaga",
