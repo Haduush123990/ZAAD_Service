@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZAAD Mobile Simulator</title>
+  <title>ZAAD Phone Simulator</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,18 +12,60 @@
   <main class="app">
     <section class="phone">
 
-      <div class="phone-top">
-        <span>ZAAD</span>
-        <span>● ● ● 4G</span>
+      <div class="status-bar">
+        <span>9:41</span>
+        <span>● ● ● 4G 🔋</span>
       </div>
 
       <div class="screen" id="screen">
+
         <div class="home-screen">
-          <div class="logo">ZAAD</div>
-          <h1>Mobile Money</h1>
-          <p>Simple. Secure. Convenient.</p>
-          <button id="openPhone">Open Phone</button>
+          <div class="date">Sunday, December 20</div>
+
+          <h1>Welcome</h1>
+
+          <div class="app-grid">
+
+            <button class="app-icon" id="openPhone">
+              <span>📞</span>
+              <small>Phone</small>
+            </button>
+
+            <button class="app-icon" id="openZaad">
+              <span class="zaad-icon">ZAAD</span>
+              <small>ZAAD</small>
+            </button>
+
+            <button class="app-icon" id="openMessages">
+              <span>💬</span>
+              <small>Messages</small>
+            </button>
+
+            <button class="app-icon" id="openSettings">
+              <span>⚙️</span>
+              <small>Settings</small>
+            </button>
+
+            <button class="app-icon">
+              <span>📷</span>
+              <small>Camera</small>
+            </button>
+
+            <button class="app-icon">
+              <span>🌐</span>
+              <small>Browser</small>
+            </button>
+
+          </div>
+
+          <div class="dock">
+            <span>📞</span>
+            <span>💬</span>
+            <span>📷</span>
+            <span>⚙️</span>
+          </div>
         </div>
+
       </div>
 
       <div class="phone-bottom">
@@ -33,7 +75,7 @@
     </section>
 
     <p class="instruction">
-      Demo simulator — no real transactions.
+      ZAAD Phone Simulator — Demo Only
     </p>
   </main>
 
