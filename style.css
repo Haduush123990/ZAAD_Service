@@ -1,76 +1,177 @@
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  background: #151922;
   font-family: Arial, sans-serif;
+  background: #151821;
+}
+
+.background {
+  min-height: 100vh;
   display: flex;
   justify-content: center;
-  padding: 20px;
+  align-items: center;
+  padding: 25px 12px;
 }
 
 .phone {
+  width: 100%;
+  max-width: 590px;
+  min-height: 85vh;
   background: white;
-  width: 350px;
-  min-height: 650px;
+  border: 13px solid #08090d;
+  border-radius: 75px;
+  padding: 18px 22px 40px;
+  position: relative;
+  box-shadow: 0 10px 35px rgba(0,0,0,.5);
+}
+
+.notch {
+  width: 175px;
+  height: 44px;
+  background: black;
   border-radius: 30px;
-  padding: 20px;
-  text-align: center;
+  margin: 0 auto 25px;
+}
+
+.home {
+  color: #539bc6;
+  font-size: 25px;
+  margin: 20px 10px 12px;
 }
 
 h1 {
-  font-size: 28px;
+  text-align: center;
+  font-size: 42px;
+  margin: 15px 0 35px;
+  color: #111;
 }
 
-#number {
-  height: 55px;
-  font-size: 25px;
-  margin: 15px;
+.tabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+  color: #222;
+  padding: 0 5px 18px;
+  white-space: nowrap;
+}
+
+.tabs b {
+  font-weight: bold;
+}
+
+.line {
+  height: 1px;
+  background: #ddd;
+  width: 100%;
+}
+
+.number {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  color: #111;
+  font-weight: 500;
+  letter-spacing: 2px;
+  overflow: hidden;
 }
 
 .keypad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
+  max-width: 410px;
+  margin: 10px auto 0;
 }
 
 .keypad button {
-  height: 65px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 90px;
   border: none;
   border-radius: 50%;
-  font-size: 25px;
-  background: #eeeef0;
+  background: #e9e9eb;
+  color: #111;
+  font-size: 38px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.keypad button:active {
+  background: #ccc;
+  transform: scale(.95);
+}
+
+.keypad small {
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  margin-top: 22px;
+}
+
+.actions button {
+  width: 112px;
+  height: 112px;
+  border: none;
+  border-radius: 50%;
+  font-size: 43px;
+  cursor: pointer;
 }
 
 .call {
-  background: #13b85b;
+  background: #10b75c;
   color: white;
-  border: none;
-  padding: 18px;
-  border-radius: 50%;
-  margin: 20px;
-  font-size: 22px;
+  box-shadow: 0 5px 15px #ddd;
 }
 
-.services {
-  display: none;
-  background: #292929;
-  color: white;
-  padding: 15px;
-  border-radius: 12px;
-  text-align: left;
+.delete {
+  background: #e9e9eb;
+  color: #111;
 }
 
-.services input {
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
+.actions button:active {
+  transform: scale(.93);
 }
 
-.services button {
-  padding: 10px 20px;
-  cursor: pointer;
+@media(max-width:400px) {
+  .phone {
+    border-radius: 55px;
+    padding: 15px 15px 35px;
+    min-height: 88vh;
+  }
+
+  .tabs {
+    font-size: 13px;
+  }
+
+  .keypad {
+    gap: 10px;
+  }
+
+  .keypad button {
+    max-height: 75px;
+    font-size: 32px;
+  }
+
+  .actions button {
+    width: 90px;
+    height: 90px;
+  }
 }
