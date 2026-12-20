@@ -1,57 +1,42 @@
 
 <!DOCTYPE html>
-<html lang="so">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZAAD Services</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZAAD Mobile Simulator</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="phone-screen">
+  <main class="app">
+    <section class="phone">
 
-    <div class="phone-top">
-        <h2>Phone</h2>
-        <p>Favourites　 Recents　 Contacts　 Keypad</p>
-    </div>
+      <div class="phone-top">
+        <span>ZAAD</span>
+        <span>● ● ● 4G</span>
+      </div>
 
-    <div class="dialer">
-        <h1>☎</h1>
-        <div class="numbers">
-            <button>1</button><button>2</button><button>3</button>
-            <button>4</button><button>5</button><button>6</button>
-            <button>7</button><button>8</button><button>9</button>
-            <button>*</button><button>0</button><button>#</button>
+      <div class="screen" id="screen">
+        <div class="home-screen">
+          <div class="logo">ZAAD</div>
+          <h1>Mobile Money</h1>
+          <p>Simple. Secure. Convenient.</p>
+          <button id="openPhone">Open Phone</button>
         </div>
-        <div class="call-button">●</div>
-    </div>
+      </div>
 
-    <div class="overlay">
-        <div class="ussd-box">
+      <div class="phone-bottom">
+        <span></span>
+      </div>
 
-            <h2>ZAAD</h2>
-            <h3 id="title">&lt;-ZAAD SERVICES-&gt;</h3>
+    </section>
 
-            <div id="content">
-                <p>Fadlan geli PIN-kaaga (ENTER YOUR PIN)</p>
-                <input type="password"
-                       id="pin"
-                       maxlength="6"
-                       inputmode="numeric"
-                       placeholder="PIN tijaabo ah">
-                <div class="actions">
-                    <button onclick="cancel()">CANCEL</button>
-                    <button onclick="login()">SEND</button>
-                </div>
-                <small>DEMO ONLY – Ha gelin PIN dhab ah</small>
-            </div>
+    <p class="instruction">
+      Demo simulator — no real transactions.
+    </p>
+  </main>
 
-        </div>
-    </div>
-
-</div>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
